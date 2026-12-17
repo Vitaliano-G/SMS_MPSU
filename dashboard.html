@@ -767,6 +767,37 @@
       if (nameEl) nameEl.textContent = displayName;
     }
 
+    let isSortedAlpha = false;
+let originalRowsOrder = [];
+
+function toggleSortAlpha() {
+  const table = document.getElementById("studentRecordsTable");
+  const tbody = table ? table.querySelector("tbody") : null;
+  const sortBtn = document.getElementById("sortAlphaBtn");
+  if (!tbody) return;
+
+  // Save original order on first click
+  if (originalRowsOrder.length === 0) {
+    originalRowsOrder = Array.from(tbody.querySelectorAll("tr"));
+  }
+
+  isSortedAlpha = !isSortedAlpha;
+
+  const rowsToRender = isSortedAlpha
+    ? [...originalRowsOrder].sort((rowA, rowB) => {
+        const nameA = (rowA.cells[1]?.textContent || "").trim().toLowerCase();
+        const nameB = (rowB.cells[1]?.textContent || "").trim().toLowerCase();
+        return nameA.localeCompare(nameB);
+      })
+    : [...originalRowsOrder];
+
+  rowsToRender.forEach((row) => tbody.appendChild(row));
+
+  if (sortBtn) {
+    sortBtn.textContent = isSortedAlpha ? "Sorted: A–Z" : "Sort: A–Z";
+  }
+}
+
     const studentData = {
       "2026-0021": {
         name: "Francis Cadingan",
